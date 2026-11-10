@@ -26,7 +26,13 @@ func _on_player_life_changed(life: int) -> void:
 	create_tween().tween_property(damage_flash, "color:a", 0.0, 0.3)
 
 func _on_game_over() -> void:
+	game_over_panel.pivot_offset = game_over_panel.size / 2
+	game_over_panel.scale = Vector2(0.3, 0.3)
+	game_over_panel.modulate.a = 0.0
 	game_over_panel.visible = true
+	var tween: Tween = create_tween().set_parallel()
+	tween.tween_property(game_over_panel, "scale", Vector2.ONE, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(game_over_panel, "modulate:a", 1.0, 0.3)
 
 func _on_restart_button_pressed() -> void:
 	GameManager.restart()

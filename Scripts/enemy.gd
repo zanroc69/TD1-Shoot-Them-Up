@@ -15,10 +15,14 @@ var velocity: Vector2
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var flash_timer: Timer = $FlashTimer
 @export var debris_scene: PackedScene
+var scale_tween: Tween
 
 func _ready() -> void:
 	life = max_life
 	velocity = Vector2.DOWN * speed
+	sprite.scale = Vector2.ZERO
+	scale_tween = create_tween()
+	scale_tween.tween_property(sprite, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 # --- 1.4 : descend vers le bas de l'écran, et disparaît une fois sorti
 func _physics_process(delta: float) -> void:
@@ -39,6 +43,12 @@ func take_damage(amount: int) -> void:
 	sprite.modulate = Color(10, 10, 10)
 	flash_timer.start()
 	velocity.y = -knockback
+		# Juice : squash & stretch
+	if scale_tween:
+		scale_tween.kill()
+	sprite.scale = Vector2(1.3, 0.7)
+	scale_tween = create_tween()
+	scale_tween.tween_property(sprite, "scale", Vector2.ONE, 0.4).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 
 func _on_flash_timer_timeout() -> void:
 	sprite.modulate = Color.WHITE

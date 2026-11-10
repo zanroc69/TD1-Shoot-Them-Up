@@ -20,7 +20,7 @@ ignore_rotation = false
 script = ExtResource("1_kry3j")
 
 [node name="EnemySpawner" parent="." unique_id=2102021096 instance=ExtResource("3")]
-position = Vector2(0, -850)
+position = Vector2(-1, -633)
 
 [node name="Player" parent="." unique_id=943998049 instance=ExtResource("4")]
 position = Vector2(0, 480)

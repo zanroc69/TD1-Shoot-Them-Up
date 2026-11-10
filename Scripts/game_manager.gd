@@ -14,6 +14,9 @@ func add_score(points: int) -> void:
 	score_changed.emit(score)
 
 func trigger_game_over() -> void:
+	Engine.time_scale = 0.3
+	await get_tree().create_timer(1.0, true, false, true).timeout
+	Engine.time_scale = 1.0
 	get_tree().paused = true
 	game_over.emit()
 

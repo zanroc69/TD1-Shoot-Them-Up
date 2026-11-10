@@ -50,7 +50,6 @@ func take_damage(amount: int) -> void:
 
 	life -= amount
 	hurt_sound.play()
-	GameManager.hitstop(0.1)
 	GameManager.player_life_changed.emit(life)  # 1.5
 	if life <= 0:
 		var explosion: Node2D = explosion_scene.instantiate()
@@ -59,6 +58,7 @@ func take_damage(amount: int) -> void:
 		get_tree().current_scene.add_child(explosion)
 		GameManager.trigger_game_over()          # 1.5
 	else :
+		GameManager.hitstop(0.1)
 		invincible = true
 		var tween: Tween = create_tween().set_loops(5)
 		tween.tween_property(sprite, "modulate:a", 0.2, 0.1)
