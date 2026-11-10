@@ -12,6 +12,10 @@ var velocity: Vector2 = Vector2.ZERO
 var life: int
 
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var hurt_sound: AudioStreamPlayer2D = $HurtSound
+@export var explosion_scene: PackedScene
+
+var invincible: bool = false
 
 func _ready() -> void:
 	life = max_life
@@ -37,11 +41,26 @@ func read_direction() -> Vector2:
 
 # --- 1.4 : dégâts (appelé par les ennemis)
 func take_damage(amount: int) -> void:
+	if invincible == true : 
+		return
+		
 	if life <= 0:
+		
 		return
 
 	life -= amount
+	hurt_sound.play()
 	GameManager.hitstop(0.1)
 	GameManager.player_life_changed.emit(life)  # 1.5
 	if life <= 0:
+		var explosion: Node2D = explosion_scene.instantiate()
+		explosion.global_position = global_position
+		explosion.scale = Vector2(2, 2)
+		get_tree().current_scene.add_child(explosion)
 		GameManager.trigger_game_over()          # 1.5
+	else :
+		invincible = true
+		var tween: Tween = create_tween().set_loops(5)
+		tween.tween_property(sprite, "modulate:a", 0.2, 0.1)
+		tween.tween_property(sprite, "modulate:a", 1.0, 0.1)
+		tween.finished.connect(func() -> void: invincible = false)

@@ -14,6 +14,7 @@ var velocity: Vector2
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var flash_timer: Timer = $FlashTimer
+@export var debris_scene: PackedScene
 
 func _ready() -> void:
 	life = max_life
@@ -50,6 +51,11 @@ func die(killed_by_player: bool) -> void:
 	var explosion: Node2D = explosion_scene.instantiate()
 	explosion.global_position = global_position
 	get_tree().current_scene.add_child(explosion)
+	
+	var debris: Node2D = debris_scene.instantiate()
+	debris.global_position = global_position
+	get_tree().current_scene.add_child(debris)
+	
 	get_viewport().get_camera_2d().add_trauma(0.45)
 	GameManager.hitstop(0.04)
 	queue_free()

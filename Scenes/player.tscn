@@ -1,25 +1,31 @@
-[gd_scene load_steps=7 format=3 uid="uid://dsc3qbidoshdp"]
+[gd_scene format=3 uid="uid://dsc3qbidoshdp"]
 
 [ext_resource type="Script" uid="uid://pdapwyic7a2l" path="res://Scripts/player.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://cofylary07q2b" path="res://KennyAssets/SpaceShooterRedux/playerShip1_blue.png" id="2"]
+[ext_resource type="PackedScene" path="res://Effects/explosion.tscn" id="2_3smsa"]
 [ext_resource type="PackedScene" uid="uid://bu8yfc6a6q73i" path="res://Scenes/weapon.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://Scenes/bullet.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://Effects/muzzle_flash.tscn" id="5"]
+[ext_resource type="AudioStream" path="res://Effects/Sounds/sfx_player_hurt.tres" id="7_8erm5"]
 
 [sub_resource type="RectangleShape2D" id="hitbox"]
 size = Vector2(56, 44)
 
-[node name="Player" type="Area2D"]
+[node name="Player" type="Area2D" unique_id=2137569625]
 collision_mask = 0
 script = ExtResource("1")
+explosion_scene = ExtResource("2_3smsa")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=23572646]
 texture = ExtResource("2")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=562506214]
 shape = SubResource("hitbox")
 
-[node name="Weapon" parent="." instance=ExtResource("3")]
+[node name="Weapon" parent="." unique_id=474329263 instance=ExtResource("3")]
 position = Vector2(0, -45)
 bullet_scene = ExtResource("4")
 muzzle_flash_scene = ExtResource("5")
+
+[node name="HurtSound" type="AudioStreamPlayer2D" parent="." unique_id=2145988794]
+stream = ExtResource("7_8erm5")
