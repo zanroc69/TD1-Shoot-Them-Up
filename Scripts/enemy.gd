@@ -50,6 +50,8 @@ func die(killed_by_player: bool) -> void:
 	var explosion: Node2D = explosion_scene.instantiate()
 	explosion.global_position = global_position
 	get_tree().current_scene.add_child(explosion)
+	get_viewport().get_camera_2d().add_trauma(0.45)
+	GameManager.hitstop(0.04)
 	queue_free()
 
 # Contact direct avec le joueur

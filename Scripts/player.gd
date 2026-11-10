@@ -41,6 +41,7 @@ func take_damage(amount: int) -> void:
 		return
 
 	life -= amount
+	GameManager.hitstop(0.1)
 	GameManager.player_life_changed.emit(life)  # 1.5
 	if life <= 0:
 		GameManager.trigger_game_over()          # 1.5

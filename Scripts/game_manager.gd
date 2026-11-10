@@ -21,3 +21,9 @@ func restart() -> void:
 	score = 0
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+
+func hitstop(duration:float) -> void :
+	Engine.time_scale = 0.05
+	await get_tree().create_timer(duration, true, false, true).timeout
+	Engine.time_scale = 1.0
+	
