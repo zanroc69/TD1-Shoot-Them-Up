@@ -56,6 +56,7 @@ func _on_flash_timer_timeout() -> void:
 func die(killed_by_player: bool) -> void:
 	if killed_by_player:
 		GameManager.add_score(score_value)  # 1.5
+		spawn_floating_score()
 
 	# Juice : une explosion à la place de l'ennemi
 	var explosion: Node2D = explosion_scene.instantiate()
@@ -69,6 +70,21 @@ func die(killed_by_player: bool) -> void:
 	get_viewport().get_camera_2d().add_trauma(0.45)
 	GameManager.hitstop(0.04)
 	queue_free()
+
+func spawn_floating_score() -> void:
+	var label: Label = Label.new()
+	label.text = "+%d" % score_value
+	label.add_theme_font_size_override("font_size", 32)
+	label.add_theme_color_override("font_color", Color(1.0, 0.9, 0.3))
+	label.add_theme_color_override("font_outline_color", Color.BLACK)
+	label.add_theme_constant_override("outline_size", 6)
+	label.z_index = 10
+	get_tree().current_scene.add_child(label)
+	label.global_position = global_position - label.get_minimum_size() / 2
+	var tween: Tween = label.create_tween().set_parallel()
+	tween.tween_property(label, "position:y", label.position.y - 80.0, 0.8).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(label, "modulate:a", 0.0, 0.8).set_delay(0.3)
+	tween.finished.connect(label.queue_free)
 
 # Contact direct avec le joueur
 func _on_area_entered(area: Area2D) -> void:

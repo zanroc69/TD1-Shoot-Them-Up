@@ -7,7 +7,10 @@ extends Node2D
 @export var spread_degrees: float = 3.0
 @export var muzzle_flash_scene: PackedScene
 
+@export var recoil_distance: float = 10.0
+
 var cooldown: float = 0.0
+var recoil_tween: Tween
 
 @onready var sound: AudioStreamPlayer2D = $Sound
 
@@ -32,3 +35,14 @@ func shoot() -> void:
 	sound.play()
 	if muzzle_flash_scene:
 		add_child(muzzle_flash_scene.instantiate())
+	recoil()
+
+func recoil() -> void:
+	var player: Player = get_parent() as Player
+	if player == null:
+		return
+	if recoil_tween:
+		recoil_tween.kill()
+	player.sprite.position = Vector2(0, recoil_distance)
+	recoil_tween = create_tween()
+	recoil_tween.tween_property(player.sprite, "position", Vector2.ZERO, 0.15).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)

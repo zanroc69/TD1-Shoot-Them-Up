@@ -23,7 +23,7 @@ Chaque boucle dure environ 1 h et suit toujours le même rythme :
 
 Les indices sont repliés : cliquez sur **💡 Indice** seulement si vous bloquez.
 
-> 🚫 **Pas d'IA générative dans ce TD.** Vous apprenez à faire : je suis là pour répondre à toutes vos questions, et la doc Godot (F1 dans l'éditeur, ou Ctrl+clic sur une fonction dans un script), le cours ainsi que vos voisins sont vos alliés.
+
 
 ## Ce qui vous est fourni
 
@@ -507,22 +507,22 @@ Piochez librement. Plus vous montez, plus ça rapporte. Remplissez la colonne **
 
 | | Effet | Vu en | Fait |
 |---|---|---|:---:|
-| 🥉 | Flash blanc à l'impact | 1.4 |  |
-| 🥉 | Son de tir avec pitch aléatoire | 1.3 |  |
-| 🥉 | Explosion et étincelles d'impact | 1.4 |  |
-| 🥉 | Score qui punch, flash rouge au dégât | 1.5 |  |
-| 🥈 | Screen shake par trauma | 2.1 |  |
-| 🥈 | Hitstop | 2.1 |  |
-| 🥈 | Débris (permanence) | 2.2 |  |
-| 🥈 | Invincibilité qui clignote | 2.2 |  |
-| 🥈 | Pop d'apparition, squash & stretch | 2.3 |  |
-| 🥇 | Ralenti de game over, panneau qui rebondit | 2.3 |  |
-| 🥇 | Recul du vaisseau à chaque tir (le sprite recule puis revient) | Libre |  |
-| 🥇 | Score flottant (« +100 ») qui monte et disparaît à la position de l'ennemi | Libre |  |
-| 🥇 | Traînée derrière les tirs (`Line2D` ou particules) | Libre |  |
-| 🥇 | Shake plus doux avec `FastNoiseLite` au lieu de `randf_range` | Libre |  |
-| 🥇 | Le fond défile plus vite quand la difficulté monte | Libre |  |
-| 🥇 | Vibration dosée selon l'événement (tir, coup, mort) | Libre |  |
+| 🥉 | Flash blanc à l'impact | 1.4 | ✅ |
+| 🥉 | Son de tir avec pitch aléatoire | 1.3 | ✅ |
+| 🥉 | Explosion et étincelles d'impact | 1.4 | ✅ |
+| 🥉 | Score qui punch, flash rouge au dégât | 1.5 | ✅ |
+| 🥈 | Screen shake par trauma | 2.1 | ✅ |
+| 🥈 | Hitstop | 2.1 | ✅ |
+| 🥈 | Débris (permanence) | 2.2 | ✅ |
+| 🥈 | Invincibilité qui clignote | 2.2 | ✅ |
+| 🥈 | Pop d'apparition, squash & stretch | 2.3 | ✅ |
+| 🥇 | Ralenti de game over, panneau qui rebondit | 2.3 | ✅ |
+| 🥇 | Recul du vaisseau à chaque tir (le sprite recule puis revient) | Libre | ✅ |
+| 🥇 | Score flottant (« +100 ») qui monte et disparaît à la position de l'ennemi | Libre | ✅ |
+| 🥇 | Traînée derrière les tirs (`Line2D` ou particules) | Libre | ✅ |
+| 🥇 | Shake plus doux avec `FastNoiseLite` au lieu de `randf_range` | Libre | ✅ |
+| 🥇 | Le fond défile plus vite quand la difficulté monte | Libre | ❌ |
+| 🥇 | Vibration dosée selon l'événement (tir, coup, mort) | Libre | ❌ |
 
 </div>
 
@@ -533,3 +533,17 @@ Piochez librement. Plus vous montez, plus ça rapporte. Remplissez la colonne **
 - **Nom / Prénom** : …
 - **Vidéo avant / après** : déposez vos deux vidéos ou GIF dans `Rendu/` et affichez-les ici.
 - **Ma carte de juice** : dans la colonne **Fait** de la [carte de juice](#24-carte-de-juice), mettez ✅ si vous l'avez fait, ❌ sinon (copiez-collez l'emoji). Pour chaque ✅, indiquez ici où (script, fonction).
+  - Flash blanc à l'impact : `Scripts/enemy.gd`, `take_damage()` et `_on_flash_timer_timeout()`
+  - Son de tir avec pitch aléatoire : `Scripts/weapon.gd`, `shoot()` (`Effects/Sounds/sfx_laser.tres`)
+  - Explosion et étincelles d'impact : `Scripts/enemy.gd`, `die()` et `Scripts/bullet.gd`, `_on_area_entered()`
+  - Score qui punch, flash rouge au dégât : `Scripts/hud.gd`, `_on_score_changed()` et `_on_player_life_changed()`
+  - Screen shake par trauma : `Scripts/camera_shake.gd`, `_process()`, `add_trauma()`, `_on_player_life_changed()`
+  - Hitstop : `Scripts/game_manager.gd`, `hitstop()`, appelé dans `enemy.gd` `die()` et `player.gd` `take_damage()`
+  - Débris (permanence) : `Scripts/enemy.gd`, `die()`
+  - Invincibilité qui clignote : `Scripts/player.gd`, `take_damage()`
+  - Pop d'apparition, squash & stretch : `Scripts/enemy.gd`, `_ready()` et `take_damage()`
+  - Ralenti de game over, panneau qui rebondit : `Scripts/game_manager.gd`, `trigger_game_over()` et `Scripts/hud.gd`, `_on_game_over()`
+  - Recul du vaisseau à chaque tir : `Scripts/weapon.gd`, `recoil()`
+  - Score flottant : `Scripts/enemy.gd`, `spawn_floating_score()`
+  - Traînée derrière les tirs : `Scripts/bullet.gd`, `_ready()` et `_physics_process()` (`Line2D`)
+  - Shake plus doux avec `FastNoiseLite` : `Scripts/camera_shake.gd`, `_process()`
