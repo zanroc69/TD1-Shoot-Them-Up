@@ -8,11 +8,17 @@
 
 [node name="Main" type="Node2D" unique_id=508874695]
 
-[node name="Background" type="Sprite2D" parent="." unique_id=172978037]
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1311522840]
+repeat_size = Vector2(0, 256)
+autoscroll = Vector2(0, 120)
+
+[node name="Background" type="Sprite2D" parent="Parallax2D" unique_id=172978037]
 texture_repeat = 2
 texture = ExtResource("1")
+centered = false
+position = Vector2(-512, -1152)
 region_enabled = true
-region_rect = Rect2(0, 0, 1024, 2304)
+region_rect = Rect2(0, 0, 1024, 2816)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=407335160]
 process_mode = 3
