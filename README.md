@@ -530,20 +530,6 @@ Piochez librement. Plus vous montez, plus ça rapporte. Remplissez la colonne **
 
 # 3. 📋 Votre rendu (à compléter dans ce README)
 
-- **Nom / Prénom** : …
+- **Nom / Prénom** : Cornaz--Albeny Esteban
 - **Vidéo avant / après** : déposez vos deux vidéos ou GIF dans `Rendu/` et affichez-les ici.
-- **Ma carte de juice** : dans la colonne **Fait** de la [carte de juice](#24-carte-de-juice), mettez ✅ si vous l'avez fait, ❌ sinon (copiez-collez l'emoji). Pour chaque ✅, indiquez ici où (script, fonction).
-  - Flash blanc à l'impact : `Scripts/enemy.gd`, `take_damage()` et `_on_flash_timer_timeout()`
-  - Son de tir avec pitch aléatoire : `Scripts/weapon.gd`, `shoot()` (`Effects/Sounds/sfx_laser.tres`)
-  - Explosion et étincelles d'impact : `Scripts/enemy.gd`, `die()` et `Scripts/bullet.gd`, `_on_area_entered()`
-  - Score qui punch, flash rouge au dégât : `Scripts/hud.gd`, `_on_score_changed()` et `_on_player_life_changed()`
-  - Screen shake par trauma : `Scripts/camera_shake.gd`, `_process()`, `add_trauma()`, `_on_player_life_changed()`
-  - Hitstop : `Scripts/game_manager.gd`, `hitstop()`, appelé dans `enemy.gd` `die()` et `player.gd` `take_damage()`
-  - Débris (permanence) : `Scripts/enemy.gd`, `die()`
-  - Invincibilité qui clignote : `Scripts/player.gd`, `take_damage()`
-  - Pop d'apparition, squash & stretch : `Scripts/enemy.gd`, `_ready()` et `take_damage()`
-  - Ralenti de game over, panneau qui rebondit : `Scripts/game_manager.gd`, `trigger_game_over()` et `Scripts/hud.gd`, `_on_game_over()`
-  - Recul du vaisseau à chaque tir : `Scripts/weapon.gd`, `recoil()`
-  - Score flottant : `Scripts/enemy.gd`, `spawn_floating_score()`
-  - Traînée derrière les tirs : `Scripts/bullet.gd`, `_ready()` et `_physics_process()` (`Line2D`)
-  - Shake plus doux avec `FastNoiseLite` : `Scripts/camera_shake.gd`, `_process()`
+![Vidéo](Rendu/Apres.gif)
